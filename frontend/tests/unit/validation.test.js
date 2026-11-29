@@ -8,6 +8,7 @@ function values(overrides = {}) {
     expiryDate: "2027-08-01",
     quantity: "2",
     location: " Cozinha ",
+    frequency: " De 5 em 5 dias ",
     notes: "",
     ...overrides,
   };
@@ -24,8 +25,15 @@ describe("validateStockItem", () => {
       expiry_date: "2027-08-01",
       quantity: 2,
       location: "Cozinha",
+      frequency: "De 5 em 5 dias",
       notes: null,
     });
+  });
+
+  it("deixa a frequência opcional", () => {
+    const { payload } = validateStockItem(values({ frequency: "  " }));
+
+    expect(payload.frequency).toBeNull();
   });
 
   it("exige medicamento, lote, validade e local", () => {
@@ -59,10 +67,16 @@ describe("validateStockItem", () => {
       values({
         batch: "x".repeat(51),
         location: "x".repeat(61),
+        frequency: "x".repeat(121),
         notes: "x".repeat(301),
       }),
     );
 
-    expect(Object.keys(errors)).toEqual(["batch", "location", "notes"]);
+    expect(Object.keys(errors)).toEqual([
+      "batch",
+      "location",
+      "frequency",
+      "notes",
+    ]);
   });
 });

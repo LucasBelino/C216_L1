@@ -25,6 +25,7 @@ const PAYLOAD = {
   expiry_date: "2027-08-01",
   quantity: 2,
   location: "Cozinha",
+  frequency: "Uma vez após o almoço",
   notes: null,
 };
 

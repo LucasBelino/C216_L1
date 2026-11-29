@@ -25,6 +25,7 @@ export function stockItem(overrides = {}) {
     expiry_date: "2027-08-01",
     quantity: 2,
     location: "Armário da cozinha",
+    frequency: null,
     notes: null,
     status: "ok",
     days_to_expiry: 245,

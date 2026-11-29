@@ -16,7 +16,9 @@ describe("StockList", () => {
   it("exibe os dados do item e a situação da validade", () => {
     render(
       <StockList
-        items={[stockItem({ notes: "Tomar à noite" })]}
+        items={[
+          stockItem({ notes: "Tomar à noite", frequency: "De 5 em 5 dias" }),
+        ]}
         onEdit={vi.fn()}
         onRemove={vi.fn()}
       />,
@@ -29,6 +31,7 @@ describe("StockList", () => {
     expect(screen.getByText("Vence em 245 dias")).toBeInTheDocument();
     expect(screen.getByText("Validade 01/08/2027")).toBeInTheDocument();
     expect(screen.getByText("Tomar à noite")).toBeInTheDocument();
+    expect(screen.getByText("Uso: De 5 em 5 dias")).toBeInTheDocument();
   });
 
   it("usa singular para uma unidade e mostra item vencido", () => {

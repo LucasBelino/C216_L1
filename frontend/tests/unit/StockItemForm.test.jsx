@@ -22,6 +22,10 @@ async function preencher(user) {
   await user.type(screen.getByLabelText("Quantidade"), "2");
   await user.type(screen.getByLabelText("Validade"), "2027-08-01");
   await user.type(screen.getByLabelText("Onde está guardado"), "Cozinha");
+  await user.type(
+    screen.getByLabelText("Frequência de uso (opcional)"),
+    "Uma vez após o almoço",
+  );
 }
 
 describe("StockItemForm", () => {
@@ -57,6 +61,7 @@ describe("StockItemForm", () => {
       expiry_date: "2027-08-01",
       quantity: 2,
       location: "Cozinha",
+      frequency: "Uma vez após o almoço",
       notes: null,
     });
     await waitFor(() => expect(screen.getByLabelText("Lote")).toHaveValue(""));
@@ -113,7 +118,10 @@ describe("StockItemForm", () => {
     const onCancel = vi.fn();
     render(
       <StockItemForm
-        item={stockItem({ notes: "Tomar à noite" })}
+        item={stockItem({
+          notes: "Tomar à noite",
+          frequency: "De 8 em 8 horas",
+        })}
         submitLabel="Salvar alterações"
         onSubmit={vi.fn()}
         onCancel={onCancel}
@@ -123,6 +131,9 @@ describe("StockItemForm", () => {
     expect(screen.getByText("SINVASTATINA")).toBeInTheDocument();
     expect(screen.getByLabelText("Lote")).toHaveValue("SV2207");
     expect(screen.getByLabelText("Validade")).toHaveValue("2027-08-01");
+    expect(screen.getByLabelText("Frequência de uso (opcional)")).toHaveValue(
+      "De 8 em 8 horas",
+    );
     expect(screen.getByLabelText("Observação (opcional)")).toHaveValue(
       "Tomar à noite",
     );

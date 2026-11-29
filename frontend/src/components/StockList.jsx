@@ -39,6 +39,11 @@ export function StockList({ items, onEdit, onRemove }) {
                   {item.quantity === 1 ? "unidade" : "unidades"} ·{" "}
                   {item.location}
                 </p>
+                {item.frequency && (
+                  <p className="text-sm text-stone-700 break-words">
+                    Uso: {item.frequency}
+                  </p>
+                )}
                 {item.notes && (
                   <p className="text-sm text-stone-500 break-words">
                     {item.notes}

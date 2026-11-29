@@ -7,6 +7,7 @@ const EMPTY_VALUES = {
   expiryDate: "",
   quantity: "1",
   location: "",
+  frequency: "",
   notes: "",
 };
 
@@ -17,6 +18,7 @@ function valuesFromItem(item) {
     expiryDate: item.expiry_date,
     quantity: String(item.quantity),
     location: item.location,
+    frequency: item.frequency ?? "",
     notes: item.notes ?? "",
   };
 }
@@ -164,6 +166,19 @@ export function StockItemForm({
             <option key={location} value={location} />
           ))}
         </datalist>
+      </Field>
+
+      <Field
+        id="frequency"
+        label="Frequência de uso (opcional)"
+        error={errors.frequency}
+      >
+        <input
+          {...inputProps("frequency", errors.frequency)}
+          placeholder="Ex.: de 5 em 5 dias, uma vez após o almoço"
+          value={values.frequency}
+          onChange={change("frequency")}
+        />
       </Field>
 
       <Field id="notes" label="Observação (opcional)" error={errors.notes}>

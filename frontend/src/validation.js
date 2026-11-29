@@ -1,11 +1,13 @@
 export const BATCH_MAX_LENGTH = 50;
 export const LOCATION_MAX_LENGTH = 60;
+export const FREQUENCY_MAX_LENGTH = 120;
 export const NOTES_MAX_LENGTH = 300;
 
 export function validateStockItem(values) {
   const errors = {};
   const batch = values.batch.trim();
   const location = values.location.trim();
+  const frequency = values.frequency.trim();
   const notes = values.notes.trim();
   const quantity = Number(values.quantity);
 
@@ -28,6 +30,9 @@ export function validateStockItem(values) {
   } else if (location.length > LOCATION_MAX_LENGTH) {
     errors.location = `O local deve ter no máximo ${LOCATION_MAX_LENGTH} caracteres.`;
   }
+  if (frequency.length > FREQUENCY_MAX_LENGTH) {
+    errors.frequency = `A frequência deve ter no máximo ${FREQUENCY_MAX_LENGTH} caracteres.`;
+  }
   if (notes.length > NOTES_MAX_LENGTH) {
     errors.notes = `A observação deve ter no máximo ${NOTES_MAX_LENGTH} caracteres.`;
   }
@@ -40,6 +45,7 @@ export function validateStockItem(values) {
       expiry_date: values.expiryDate,
       quantity,
       location,
+      frequency: frequency || null,
       notes: notes || null,
     },
   };
