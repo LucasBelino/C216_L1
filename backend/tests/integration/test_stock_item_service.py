@@ -45,6 +45,9 @@ def test_cadastra_item_com_status_e_dados_do_medicamento(service):
     assert item.status == ExpiryStatus.OK
     assert item.days_to_expiry == 154
     assert item.medication.name == "SINVASTATINA"
+    assert item.medication.company.endswith(
+        "SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA"
+    )
 
 
 def test_nao_cadastra_medicamento_fora_da_base(service):

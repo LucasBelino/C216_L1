@@ -25,4 +25,5 @@ class MedicationSummary(BaseModel):
 
     name: str
     active_ingredient: str | None
+    company: str | None
     registration_status: str
