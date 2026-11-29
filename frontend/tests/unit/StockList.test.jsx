@@ -26,6 +26,9 @@ describe("StockList", () => {
 
     expect(screen.getByText("SINVASTATINA")).toBeInTheDocument();
     expect(
+      screen.getByText("SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA"),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText("Lote SV2207 · 2 unidades · Armário da cozinha"),
     ).toBeInTheDocument();
     expect(screen.getByText("Vence em 245 dias")).toBeInTheDocument();

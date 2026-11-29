@@ -1,4 +1,4 @@
-import { describeExpiry, formatDate } from "../format";
+import { companyName, describeExpiry, formatDate } from "../format";
 
 const STATUS_STYLES = {
   vencido: "bg-red-50 text-red-800 ring-red-200",
@@ -26,6 +26,9 @@ export function StockList({ items, onEdit, onRemove }) {
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 space-y-1">
+                <p className="text-xs font-medium tracking-wide text-teal-800 uppercase break-words">
+                  {companyName(item.medication.company)}
+                </p>
                 <p className="font-medium break-words">
                   {item.medication.name}
                 </p>

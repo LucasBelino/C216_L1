@@ -4,7 +4,7 @@ export const SINVASTATINA = {
   active_ingredient: "sinvastatina",
   regulatory_category: "Genérico",
   therapeutic_class: "ANTILIPEMICOS",
-  company: "SANDOZ DO BRASIL",
+  company: "61286647000116 - SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA",
   registration_status: "Ativo",
   registration_expiry: "2029-12-01",
 };
@@ -32,6 +32,7 @@ export function stockItem(overrides = {}) {
     medication: {
       name: "SINVASTATINA",
       active_ingredient: "sinvastatina",
+      company: "61286647000116 - SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA",
       registration_status: "Ativo",
     },
     ...overrides,

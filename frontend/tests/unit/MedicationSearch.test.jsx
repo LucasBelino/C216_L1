@@ -33,7 +33,11 @@ describe("MedicationSearch", () => {
     await user.type(screen.getByLabelText("Medicamento"), "sin{Enter}");
 
     expect(await screen.findByText("SINEX AP")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA"),
+    ).toHaveLength(2);
     expect(screen.getByText("Registro inativo")).toBeInTheDocument();
+    expect(screen.getByText("Registro 1.0047.0472")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Selecionar SINEX AP" }),
     ).not.toBeInTheDocument();

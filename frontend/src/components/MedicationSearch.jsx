@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { companyName, formatRegistration } from "../format";
 import { searchMedications } from "../services/medications";
 
 export function MedicationSearch({ onSelect, error }) {
@@ -51,7 +52,7 @@ export function MedicationSearch({ onSelect, error }) {
           value={term}
           onChange={(event) => setTerm(event.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Nome ou princípio ativo"
+          placeholder="Ex.: prednisona ems"
           aria-invalid={message ? "true" : "false"}
           aria-describedby={message ? "medication-error" : undefined}
           className="min-w-0 flex-1 rounded-md border border-stone-300 px-3 py-2"
@@ -86,13 +87,17 @@ export function MedicationSearch({ onSelect, error }) {
                 className="flex items-start justify-between gap-3 p-3"
               >
                 <div className="min-w-0 text-sm">
+                  <p className="text-xs font-medium tracking-wide text-teal-800 uppercase break-words">
+                    {companyName(medication.company)}
+                  </p>
                   <p className="font-medium break-words">{medication.name}</p>
                   <p className="text-stone-600 break-words">
                     {medication.active_ingredient ??
                       "Princípio ativo não informado"}
                   </p>
                   <p className="text-xs text-stone-500">
-                    Registro {medication.registration_number}
+                    Registro{" "}
+                    {formatRegistration(medication.registration_number)}
                   </p>
                 </div>
                 {active ? (

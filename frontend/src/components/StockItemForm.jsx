@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { companyName, formatRegistration } from "../format";
 import { validateStockItem } from "../validation";
 import { MedicationSearch } from "./MedicationSearch";
 
@@ -29,6 +30,7 @@ function medicationFromItem(item) {
     registration_number: item.registration_number,
     name: item.medication.name,
     active_ingredient: item.medication.active_ingredient,
+    company: item.medication.company,
   };
 }
 
@@ -104,12 +106,15 @@ export function StockItemForm({
       {medication ? (
         <div className="flex items-start justify-between gap-3 rounded-md bg-stone-100 p-3 text-sm">
           <div className="min-w-0">
+            <p className="text-xs font-medium tracking-wide text-teal-800 uppercase break-words">
+              {companyName(medication.company)}
+            </p>
             <p className="font-medium break-words">{medication.name}</p>
             <p className="text-stone-600 break-words">
               {medication.active_ingredient}
             </p>
             <p className="text-xs text-stone-500">
-              Registro {medication.registration_number}
+              Registro {formatRegistration(medication.registration_number)}
             </p>
           </div>
           <button
