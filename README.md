@@ -3,8 +3,6 @@
 Controle dos remédios guardados em casa, com os medicamentos conferidos na base
 de dados abertos da Anvisa.
 
-**Vídeo de demonstração:** [link do vídeo](COLE_AQUI_O_LINK_DO_VIDEO)
-
 ## Objetivo e tema
 
 Em casa é comum acumular remédios sem saber o que ainda está dentro da validade,
