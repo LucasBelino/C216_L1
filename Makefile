@@ -3,7 +3,8 @@
         ci run up up-build build down logs logs-api ps shell \
         db-upgrade db-current db-migration anvisa-import anvisa-import-sample \
         frontend-install frontend-dev frontend-lint frontend-format \
-        frontend-check frontend-test frontend-build
+        frontend-check frontend-test frontend-build frontend-test-e2e \
+        logs-frontend e2e check-all
 
 -include .env
 
@@ -13,6 +14,11 @@ RUFF := $(POETRY) run ruff
 DATABASE_URL_LOCAL := $(subst @db:,@localhost:,$(DATABASE_URL))
 
 FRONTEND := npm --prefix frontend
+
+E2E_COMPOSE := API_PORT=8001 FRONTEND_PORT=5174 POSTGRES_PORT=5433 \
+	CORS_ORIGINS=http://localhost:5174,http://127.0.0.1:5174 \
+	VITE_API_URL=http://localhost:8001 \
+	docker compose -p homefarm-e2e
 
 help:
 	@echo "Comandos disponíveis:"
@@ -43,6 +49,11 @@ help:
 	@echo "    make frontend-check   - lint e formatação sem alterar arquivos"
 	@echo "    make frontend-test    - testes unitários e de integração (Vitest)"
 	@echo "    make frontend-build   - gera o build de produção"
+	@echo "    make frontend-test-e2e - roda o Playwright contra a aplicação já no ar"
+	@echo ""
+	@echo "  Validação completa:"
+	@echo "    make e2e              - testes E2E em uma stack Docker isolada"
+	@echo "    make check-all        - backend, frontend e E2E (exige Docker)"
 	@echo ""
 	@echo "  Docker:"
 	@echo "    make up               - sobe os serviços"
@@ -51,6 +62,7 @@ help:
 	@echo "    make down             - para e remove os containers"
 	@echo "    make logs             - acompanha os logs de todos os serviços"
 	@echo "    make logs-api         - acompanha os logs da API"
+	@echo "    make logs-frontend    - acompanha os logs do frontend"
 	@echo "    make ps               - mostra o estado dos serviços"
 	@echo "    make shell            - abre um shell no container da API"
 
@@ -113,6 +125,9 @@ logs:
 logs-api:
 	docker compose logs -f api
 
+logs-frontend:
+	docker compose logs -f frontend
+
 ps:
 	docker compose ps
 
@@ -139,3 +154,14 @@ frontend-test:
 
 frontend-build:
 	$(FRONTEND) run build
+
+frontend-test-e2e:
+	$(FRONTEND) run test:e2e
+
+e2e:
+	$(E2E_COMPOSE) up -d --build --wait && \
+	$(E2E_COMPOSE) exec -T api python -m app.scripts.import_anvisa data/medicamentos_amostra.csv && \
+	E2E_BASE_URL=http://localhost:5174 $(FRONTEND) run test:e2e; \
+	status=$$?; $(E2E_COMPOSE) down -v; exit $$status
+
+check-all: ci frontend-check frontend-test frontend-build e2e
