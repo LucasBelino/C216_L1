@@ -15,6 +15,25 @@ def test_busca_por_principio_ativo(client):
     assert [m["name"] for m in response.json()] == ["SINEX AP"]
 
 
+def test_busca_por_nome_e_farmaceutica(client):
+    response = client.get("/medicamentos", params={"busca": "sinvastatina sandoz"})
+
+    assert [m["name"] for m in response.json()] == ["SINVASTATINA"]
+
+
+def test_busca_com_farmaceutica_diferente_nao_encontra(client):
+    response = client.get("/medicamentos", params={"busca": "sinvastatina procter"})
+
+    assert response.json() == []
+
+
+@pytest.mark.parametrize("registro", ["100470472", "1.0047.0472", "1004704"])
+def test_busca_pelo_numero_de_registro(client, registro):
+    response = client.get("/medicamentos", params={"busca": registro})
+
+    assert [m["name"] for m in response.json()] == ["SINVASTATINA"]
+
+
 def test_busca_mostra_registros_ativos_primeiro(client):
     response = client.get("/medicamentos", params={"busca": "SIN"})
 
