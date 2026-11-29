@@ -1,7 +1,9 @@
 .DEFAULT_GOAL := help
 .PHONY: help install test test-unit test-integration lint format format-check \
         ci run up up-build build down logs logs-api ps shell \
-        db-upgrade db-current db-migration anvisa-import anvisa-import-sample
+        db-upgrade db-current db-migration anvisa-import anvisa-import-sample \
+        frontend-install frontend-dev frontend-lint frontend-format \
+        frontend-check frontend-test frontend-build
 
 -include .env
 
@@ -9,6 +11,8 @@ BACKEND_DIR := backend
 POETRY := poetry -C $(BACKEND_DIR)
 RUFF := $(POETRY) run ruff
 DATABASE_URL_LOCAL := $(subst @db:,@localhost:,$(DATABASE_URL))
+
+FRONTEND := npm --prefix frontend
 
 help:
 	@echo "Comandos disponíveis:"
@@ -30,6 +34,15 @@ help:
 	@echo "    make db-migration msg=\"descricao\" - gera uma migration pelos modelos"
 	@echo "    make anvisa-import    - importa a base completa da Anvisa"
 	@echo "    make anvisa-import-sample - importa a amostra versionada no projeto"
+	@echo ""
+	@echo "  Frontend:"
+	@echo "    make frontend-install - instala as dependências (npm ci)"
+	@echo "    make frontend-dev     - inicia o Vite fora do Docker"
+	@echo "    make frontend-lint    - verifica o código (Biome)"
+	@echo "    make frontend-format  - formata o código (Biome)"
+	@echo "    make frontend-check   - lint e formatação sem alterar arquivos"
+	@echo "    make frontend-test    - testes unitários e de integração (Vitest)"
+	@echo "    make frontend-build   - gera o build de produção"
 	@echo ""
 	@echo "  Docker:"
 	@echo "    make up               - sobe os serviços"
@@ -105,3 +118,24 @@ ps:
 
 shell:
 	docker compose exec api sh
+
+frontend-install:
+	$(FRONTEND) ci
+
+frontend-dev:
+	$(FRONTEND) run dev
+
+frontend-lint:
+	$(FRONTEND) run lint
+
+frontend-format:
+	$(FRONTEND) run format
+
+frontend-check:
+	$(FRONTEND) run check
+
+frontend-test:
+	$(FRONTEND) run test
+
+frontend-build:
+	$(FRONTEND) run build
