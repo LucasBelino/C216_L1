@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "API da Farmacinha"
+description = "API do HomeFarm"
 authors = [
     {name = "lucas belino",email = "lucas.belino@incoway.com.br"}
 ]

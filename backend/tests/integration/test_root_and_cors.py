@@ -7,7 +7,7 @@ def test_raiz_responde(client):
     response = client.get("/")
 
     assert response.status_code == status.HTTP_200_OK
-    assert response.json() == {"message": "API da Farmacinha funcionando!"}
+    assert response.json() == {"message": "API do HomeFarm funcionando!"}
 
 
 def test_cors_libera_a_origem_do_frontend(client):

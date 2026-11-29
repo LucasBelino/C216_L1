@@ -74,7 +74,7 @@ export default function App() {
     <div className="min-h-screen bg-stone-50 text-stone-900">
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto max-w-5xl px-4 py-5">
-          <h1 className="text-2xl font-semibold">Farmacinha</h1>
+          <h1 className="text-2xl font-semibold">HomeFarm</h1>
           <p className="text-sm text-stone-600">
             Os remédios de casa, com validade e registro conferidos na base da
             Anvisa.

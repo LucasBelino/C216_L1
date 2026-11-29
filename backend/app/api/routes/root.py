@@ -5,4 +5,4 @@ router = APIRouter(tags=["Root"])
 
 @router.get("/")
 def root():
-    return {"message": "API da Farmacinha funcionando!"}
+    return {"message": "API do HomeFarm funcionando!"}

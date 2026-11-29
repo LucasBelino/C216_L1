@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "1.0.0",
-  "description": "Frontend da Farmacinha",
+  "description": "Frontend do HomeFarm",
   "main": "index.js",
   "scripts": {
     "dev": "vite",

@@ -6,7 +6,7 @@ from app.api.routes.root import router as root_router
 from app.api.routes.stock_items import router as stock_items_router
 from app.core.config import get_cors_origins
 
-app = FastAPI(title="Farmacinha")
+app = FastAPI(title="HomeFarm")
 
 app.add_middleware(
     CORSMiddleware,
