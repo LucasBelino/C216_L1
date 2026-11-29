@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session
 
 from app.models.medication import Medication
 
+PRODUCT_REGISTRATION_LENGTH = 9
+
 
 class MedicationRepository:
     def __init__(self, db: Session) -> None:
@@ -10,7 +12,11 @@ class MedicationRepository:
 
     def search(self, term: str, limit: int = 20) -> list[Medication]:
         """Cada palavra do termo precisa aparecer no nome, no princípio ativo,
-        na farmacêutica ou no início do número de registro."""
+        na farmacêutica ou no início do número de registro.
+
+        O registro impresso na embalagem tem 13 dígitos: os 9 primeiros
+        identificam o produto, que é o número guardado na base da Anvisa.
+        """
         conditions = [self._matches(word) for word in term.split()]
         active_first = case((Medication.registration_status == "Ativo", 0), else_=1)
         query = (
@@ -31,6 +37,7 @@ class MedicationRepository:
         ]
         digits = word.replace(".", "").replace("-", "")
         if digits.isdigit():
+            digits = digits[:PRODUCT_REGISTRATION_LENGTH]
             options.append(Medication.registration_number.startswith(digits))
         return or_(*options)
 

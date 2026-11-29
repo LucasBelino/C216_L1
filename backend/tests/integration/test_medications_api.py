@@ -27,7 +27,10 @@ def test_busca_com_farmaceutica_diferente_nao_encontra(client):
     assert response.json() == []
 
 
-@pytest.mark.parametrize("registro", ["100470472", "1.0047.0472", "1004704"])
+@pytest.mark.parametrize(
+    "registro",
+    ["100470472", "1.0047.0472", "1004704", "1004704720011", "1.0047.0472.001-1"],
+)
 def test_busca_pelo_numero_de_registro(client, registro):
     response = client.get("/medicamentos", params={"busca": registro})
 
