@@ -38,6 +38,7 @@ def test_item_aceita_dados_validos():
 
     assert item.expiry_date == date(2027, 5, 1)
     assert item.notes is None
+    assert item.frequency is None
 
 
 @pytest.mark.parametrize(
@@ -49,6 +50,7 @@ def test_item_aceita_dados_validos():
         {"location": ""},
         {"expiry_date": "31/12/2027"},
         {"notes": "x" * 301},
+        {"frequency": "x" * 121},
     ],
 )
 def test_item_rejeita_dados_invalidos(alteracao):

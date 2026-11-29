@@ -72,6 +72,13 @@ def test_mesmo_lote_em_medicamentos_diferentes_e_permitido(service):
     assert item.batch == "L123"
 
 
+def test_cadastra_item_com_frequencia_de_uso(service):
+    item = service.create_item(novo_item(frequency="De 5 em 5 dias"))
+
+    assert item.frequency == "De 5 em 5 dias"
+    assert service.get_item(item.id).frequency == "De 5 em 5 dias"
+
+
 def test_edicao_pode_manter_o_proprio_lote(service):
     criado = service.create_item(novo_item())
 

@@ -21,6 +21,7 @@ class StockItem(Base):
     expiry_date: Mapped[date]
     quantity: Mapped[int]
     location: Mapped[str] = mapped_column(String(60))
+    frequency: Mapped[str | None] = mapped_column(String(120))
     notes: Mapped[str | None] = mapped_column(String(300))
 
     medication: Mapped[Medication] = relationship(lazy="joined")

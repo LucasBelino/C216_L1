@@ -113,6 +113,7 @@ class StockItemService:
             expiry_date=item.expiry_date,
             quantity=item.quantity,
             location=item.location,
+            frequency=item.frequency,
             notes=item.notes,
             status=classify_expiry(item.expiry_date, today),
             days_to_expiry=(item.expiry_date - today).days,

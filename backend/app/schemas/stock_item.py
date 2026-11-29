@@ -18,6 +18,7 @@ class StockItemBase(BaseModel):
     expiry_date: date
     quantity: int = Field(ge=1, le=999)
     location: str = Field(min_length=1, max_length=60)
+    frequency: str | None = Field(default=None, max_length=120)
     notes: str | None = Field(default=None, max_length=300)
 
 

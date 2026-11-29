@@ -30,6 +30,7 @@ def payload(**alteracoes) -> dict:
         "expiry_date": (HOJE + timedelta(days=200)).isoformat(),
         "quantity": 2,
         "location": "Cozinha",
+        "frequency": "De 8 em 8 horas",
         "notes": "Tomar à noite",
     }
     return {**dados, **alteracoes}
@@ -53,6 +54,7 @@ def test_cadastra_item(client):
     assert response.status_code == status.HTTP_201_CREATED
     corpo = response.json()
     assert corpo["status"] == "ok"
+    assert corpo["frequency"] == "De 8 em 8 horas"
     assert corpo["days_to_expiry"] == 200
     assert corpo["medication"]["name"] == "SINVASTATINA"
 
@@ -92,12 +94,14 @@ def test_status_invalido_no_filtro_retorna_422(client):
 
 def test_substitui_item(client, item_criado):
     response = client.put(
-        f"/estoque/{item_criado['id']}", json=payload(quantity=1, notes=None)
+        f"/estoque/{item_criado['id']}",
+        json=payload(quantity=1, notes=None, frequency="Uma vez após o almoço"),
     )
 
     assert response.status_code == status.HTTP_200_OK
     assert response.json()["quantity"] == 1
     assert response.json()["notes"] is None
+    assert response.json()["frequency"] == "Uma vez após o almoço"
 
 
 def test_remove_item(client, item_criado):
